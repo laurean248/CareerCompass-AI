@@ -1,0 +1,33 @@
+skill,category,aliases
+Python,Programming,python3|py
+SQL,Database,structured query language
+MySQL,Database,my sql
+PostgreSQL,Database,postgres|psql
+Machine Learning,Data Science,ML
+Deep Learning,Data Science,DL
+Natural Language Processing,Data Science,NLP
+Data Analysis,Data Science,data analytics
+Pandas,Libraries,
+NumPy,Libraries,
+Scikit-learn,Libraries,sklearn|scikit learn
+TensorFlow,Libraries,
+PyTorch,Libraries,torch
+Streamlit,Frameworks,
+Flask,Frameworks,
+Django,Frameworks,
+FastAPI,Frameworks,
+Git,Tools,GitHub|version control
+Docker,Tools,
+Excel,Tools,MS Excel|Microsoft Excel
+Power BI,Tools,PowerBI
+Tableau,Tools,
+Statistics,Data Science,statistical analysis
+Data Visualization,Data Science,data visualisation|matplotlib|plotly|seaborn
+JavaScript,Programming,JS
+Java,Programming,
+HTML,Web,HTML5
+CSS,Web,CSS3
+React,Frameworks,ReactJS|React.js
+Communication,Soft Skills,
+Teamwork,Soft Skills,team player|collaboration
+Problem Solving,Soft Skills,problem-solving

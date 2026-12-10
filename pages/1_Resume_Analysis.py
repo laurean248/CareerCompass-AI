@@ -1,5 +1,7 @@
 import os
 import streamlit as st
+from modules.skill_extractor import extract_skills
+import pandas as pd
 from modules.resume_parser import parse_resume
 
 st.set_page_config(page_title="Resume Analysis", page_icon="📄", layout="wide")
@@ -28,3 +30,13 @@ if uploaded:
         st.success(f"Extracted {len(text.split())} words from {uploaded.name}")
         st.session_state["resume_text"] = text
         st.text_area("Extracted text", text, height=400)
+        
+
+        skills = extract_skills(text)
+        st.session_state["resume_skills"] = skills
+
+        st.subheader(f"Skills found: {len(skills)}")
+        if skills:
+            st.dataframe(pd.DataFrame(skills), use_container_width=True)
+        else:
+            st.info("No known skills detected. Try adding more skills to datasets/skills.csv.")
