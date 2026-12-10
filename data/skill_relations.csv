@@ -1,0 +1,29 @@
+skill_a,skill_b,score
+Pandas,Data Analysis,0.7
+NumPy,Data Analysis,0.6
+Excel,Data Analysis,0.6
+SQL,Data Analysis,0.6
+Pandas,NumPy,0.7
+Scikit-learn,Machine Learning,0.8
+TensorFlow,Deep Learning,0.8
+PyTorch,Deep Learning,0.8
+TensorFlow,PyTorch,0.8
+Deep Learning,Machine Learning,0.7
+Natural Language Processing,Machine Learning,0.6
+Power BI,Tableau,0.85
+Power BI,Data Visualization,0.7
+Tableau,Data Visualization,0.7
+Excel,Power BI,0.5
+MySQL,SQL,0.85
+PostgreSQL,SQL,0.85
+MySQL,PostgreSQL,0.8
+Flask,Django,0.7
+Flask,FastAPI,0.75
+Django,FastAPI,0.65
+Streamlit,Flask,0.5
+Statistics,Data Analysis,0.6
+Statistics,Machine Learning,0.5
+Git,Docker,0.3
+Teamwork,Communication,0.5
+JavaScript,React,0.7
+HTML,CSS,0.6
