@@ -1,0 +1,7 @@
+streamlit
+sqlalchemy
+mysql-connector-python
+python-dotenv
+pandas
+plotly
+pypdf
