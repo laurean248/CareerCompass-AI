@@ -31,3 +31,102 @@ React,Frameworks,ReactJS|React.js
 Communication,Soft Skills,
 Teamwork,Soft Skills,team player|collaboration
 Problem Solving,Soft Skills,problem-solving
+C++,Programming,cpp
+C#,Programming,csharp|c sharp
+R,Programming,R programming
+TypeScript,Programming,
+Go,Programming,Golang
+PHP,Programming,
+Kotlin,Programming,
+Swift,Programming,
+Bash,Programming,shell scripting|shell script
+Node.js,Frameworks,NodeJS|Node
+Angular,Frameworks,AngularJS
+Vue.js,Frameworks,Vue|VueJS
+Spring Boot,Frameworks,Spring
+Express.js,Frameworks,Express|ExpressJS
+Bootstrap,Web,
+Tailwind CSS,Web,Tailwind
+jQuery,Web,
+REST API,Web,RESTful|REST APIs|RESTful API|RESTful APIs
+GraphQL,Web,
+Microservices,Architecture,micro services
+MongoDB,Database,Mongo
+Redis,Database,
+SQLite,Database,
+Oracle,Database,Oracle DB
+SQL Server,Database,MSSQL|Microsoft SQL Server
+NoSQL,Database,
+Elasticsearch,Database,
+Snowflake,Database,
+Data Warehousing,Data Engineering,data warehouse
+ETL,Data Engineering,ELT|data pipelines|data pipeline
+Apache Spark,Data Engineering,Spark|PySpark
+Hadoop,Data Engineering,
+Kafka,Data Engineering,Apache Kafka
+Airflow,Data Engineering,Apache Airflow
+Big Data,Data Engineering,
+AWS,Cloud,Amazon Web Services
+Azure,Cloud,Microsoft Azure
+Google Cloud,Cloud,GCP|Google Cloud Platform
+Kubernetes,DevOps,K8s
+CI/CD,DevOps,continuous integration|continuous delivery|continuous deployment
+Jenkins,DevOps,
+Terraform,DevOps,
+Linux,Tools,Ubuntu
+GitHub Actions,DevOps,
+Jupyter,Tools,Jupyter Notebook|Jupyter Notebooks
+Postman,Tools,
+Jira,Tools,
+VS Code,Tools,Visual Studio Code
+Figma,Design,
+UI/UX Design,Design,UX design|UI design|user experience
+Computer Vision,Data Science,CV|image processing
+Reinforcement Learning,Data Science,
+Generative AI,Data Science,GenAI|generative artificial intelligence
+Large Language Models,Data Science,LLM|LLMs
+Prompt Engineering,Data Science,
+Time Series Analysis,Data Science,time series|forecasting
+Feature Engineering,Data Science,
+Data Cleaning,Data Science,data wrangling|data preprocessing|data preparation
+A/B Testing,Data Science,AB testing|split testing
+Hypothesis Testing,Data Science,
+Predictive Modeling,Data Science,predictive modelling|predictive analytics
+Regression,Data Science,linear regression|logistic regression
+Classification,Data Science,
+Clustering,Data Science,K-means|kmeans
+Neural Networks,Data Science,neural network|ANN|CNN|RNN
+OpenCV,Libraries,
+Keras,Libraries,
+XGBoost,Libraries,
+SciPy,Libraries,
+NLTK,Libraries,
+spaCy,Libraries,
+Hugging Face,Libraries,HuggingFace|Transformers
+LangChain,Libraries,
+Matplotlib,Libraries,
+Seaborn,Libraries,
+Plotly,Libraries,
+BeautifulSoup,Libraries,bs4|beautiful soup
+Selenium,Libraries,
+Web Scraping,Data Engineering,scraping|web crawling
+Looker,Tools,Looker Studio|Google Data Studio
+Google Sheets,Tools,
+Business Intelligence,Data Science,BI|business analytics
+Dashboarding,Data Science,dashboards|dashboard
+Agile,Methodologies,
+Scrum,Methodologies,
+Kanban,Methodologies,
+Leadership,Soft Skills,team lead|team leadership
+Time Management,Soft Skills,
+Critical Thinking,Soft Skills,
+Adaptability,Soft Skills,
+Presentation Skills,Soft Skills,presentations|public speaking
+Stakeholder Management,Soft Skills,stakeholder communication
+Project Management,Soft Skills,
+Mentoring,Soft Skills,
+Software Testing,Engineering,unit testing|test automation|QA|pytest
+Object-Oriented Programming,Engineering,OOP|OOPS|object oriented
+Data Structures,Engineering,DSA|data structures and algorithms|algorithms
+System Design,Engineering,
+API Development,Engineering,API design|REST development

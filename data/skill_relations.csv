@@ -27,3 +27,124 @@ Git,Docker,0.3
 Teamwork,Communication,0.5
 JavaScript,React,0.7
 HTML,CSS,0.6
+Azure,AWS,0.75
+Google Cloud,AWS,0.75
+Google Cloud,Azure,0.75
+Kubernetes,Docker,0.6
+Terraform,Kubernetes,0.4
+Jenkins,CI/CD,0.8
+GitHub Actions,CI/CD,0.8
+Jenkins,GitHub Actions,0.7
+Git,GitHub Actions,0.4
+Linux,Bash,0.6
+MongoDB,NoSQL,0.8
+Redis,NoSQL,0.6
+MongoDB,MySQL,0.4
+SQL Server,SQL,0.85
+Oracle,SQL,0.8
+SQLite,SQL,0.8
+SQL Server,MySQL,0.8
+Oracle,MySQL,0.75
+Snowflake,Data Warehousing,0.7
+Hadoop,Apache Spark,0.7
+Hadoop,Big Data,0.8
+Apache Spark,Big Data,0.8
+Kafka,Big Data,0.5
+Airflow,ETL,0.7
+ETL,Data Warehousing,0.7
+Data Cleaning,Pandas,0.6
+Data Cleaning,Data Analysis,0.6
+Matplotlib,Data Visualization,0.8
+Seaborn,Data Visualization,0.8
+Plotly,Data Visualization,0.8
+Matplotlib,Seaborn,0.75
+Matplotlib,Plotly,0.7
+Looker,Power BI,0.8
+Looker,Tableau,0.8
+Business Intelligence,Power BI,0.7
+Business Intelligence,Tableau,0.7
+Dashboarding,Power BI,0.7
+Dashboarding,Tableau,0.7
+Dashboarding,Data Visualization,0.7
+Keras,TensorFlow,0.85
+Keras,Deep Learning,0.7
+Neural Networks,Deep Learning,0.85
+Computer Vision,Deep Learning,0.6
+OpenCV,Computer Vision,0.8
+NLTK,Natural Language Processing,0.8
+spaCy,Natural Language Processing,0.8
+NLTK,spaCy,0.8
+Hugging Face,Natural Language Processing,0.7
+Hugging Face,Large Language Models,0.7
+Large Language Models,Generative AI,0.85
+LangChain,Large Language Models,0.7
+Prompt Engineering,Generative AI,0.7
+Prompt Engineering,Large Language Models,0.6
+XGBoost,Machine Learning,0.75
+XGBoost,Scikit-learn,0.6
+Regression,Machine Learning,0.6
+Classification,Machine Learning,0.6
+Clustering,Machine Learning,0.6
+Predictive Modeling,Machine Learning,0.75
+Feature Engineering,Machine Learning,0.7
+Time Series Analysis,Statistics,0.5
+Hypothesis Testing,Statistics,0.85
+A/B Testing,Hypothesis Testing,0.8
+A/B Testing,Statistics,0.6
+SciPy,NumPy,0.6
+Reinforcement Learning,Machine Learning,0.6
+Node.js,JavaScript,0.7
+Node.js,Express.js,0.7
+TypeScript,JavaScript,0.85
+Angular,React,0.65
+Vue.js,React,0.7
+Angular,Vue.js,0.65
+Angular,TypeScript,0.5
+Bootstrap,CSS,0.6
+Tailwind CSS,CSS,0.7
+Tailwind CSS,Bootstrap,0.7
+jQuery,JavaScript,0.7
+Spring Boot,Java,0.7
+PHP,Django,0.3
+Express.js,Flask,0.6
+Express.js,FastAPI,0.6
+Express.js,Django,0.55
+REST API,API Development,0.85
+REST API,GraphQL,0.6
+REST API,Microservices,0.5
+FastAPI,REST API,0.6
+Flask,REST API,0.55
+Django,REST API,0.5
+Microservices,System Design,0.6
+C++,C#,0.6
+C++,Java,0.55
+C#,Java,0.7
+Kotlin,Java,0.75
+Swift,Kotlin,0.5
+Go,Java,0.5
+R,Python,0.5
+R,Statistics,0.5
+Object-Oriented Programming,Java,0.5
+Object-Oriented Programming,C++,0.5
+Object-Oriented Programming,Python,0.4
+Data Structures,Object-Oriented Programming,0.4
+Selenium,Software Testing,0.7
+Selenium,Web Scraping,0.6
+BeautifulSoup,Web Scraping,0.85
+Postman,API Development,0.6
+Postman,REST API,0.6
+Jira,Agile,0.5
+Scrum,Agile,0.9
+Kanban,Agile,0.8
+Scrum,Kanban,0.8
+Project Management,Agile,0.6
+Project Management,Leadership,0.5
+Mentoring,Leadership,0.7
+Stakeholder Management,Communication,0.6
+Presentation Skills,Communication,0.7
+Critical Thinking,Problem Solving,0.8
+Time Management,Project Management,0.5
+Adaptability,Problem Solving,0.3
+Excel,Google Sheets,0.85
+Jupyter,Python,0.4
+UI/UX Design,Figma,0.7
