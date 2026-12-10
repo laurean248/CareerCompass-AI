@@ -1,5 +1,7 @@
 import pandas as pd
 import streamlit as st
+import plotly.express as px
+from modules.gap_detector import detect_gaps
 from modules.job_analyzer import analyze_job
 
 st.set_page_config(page_title="Skill Gap", page_icon="🎯", layout="wide")
@@ -23,12 +25,35 @@ if job_skills:
 
     resume_skills = st.session_state.get("resume_skills")
     if resume_skills:
-        have = {s["skill"] for s in resume_skills}
-        need = {s["skill"] for s in job_skills}
-        st.subheader("Quick comparison (exact match only)")
-        c1, c2 = st.columns(2)
-        c1.success("You have: " + (", ".join(sorted(need & have)) or "none"))
-        c2.error("Missing: " + (", ".join(sorted(need - have)) or "none"))
+        from modules.skill_matcher import match_skills
+        results = match_skills(resume_skills, job_skills)
+        st.subheader("Skill match results")
+        st.dataframe(pd.DataFrame(results), width="stretch")
+
+        total = len(results)
+        score = sum(1.0 if r["status"] == "Matched" else 0.5 if r["status"] == "Partial" else 0
+                    for r in results)
+        st.metric("Overall match", f"{round(100 * score / total)}%")
+    
+        gaps = detect_gaps(results)
+        st.session_state["skill_gaps"] = gaps
+
+        st.subheader("Your skill gaps (highest priority first)")
+        if gaps:
+            st.dataframe(pd.DataFrame(gaps), width="stretch")
+        else:
+            st.success("No gaps found. Your resume covers this role.")
+
+        if gaps:
+            fig = px.bar(
+                pd.DataFrame(gaps),
+                x="priority_score", y="skill", color="priority",
+                orientation="h",
+                color_discrete_map={"High": "#e74c3c", "Medium": "#f39c12", "Low": "#2ecc71"},
+                title="Skill gaps by priority",
+            )
+            fig.update_layout(yaxis={"categoryorder": "total ascending"})
+            st.plotly_chart(fig, use_container_width=True)
     else:
         st.info("Upload your resume on the Resume Analysis page to see the comparison.")
 elif job_skills is not None:
