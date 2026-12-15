@@ -1,6 +1,7 @@
 import os
 import streamlit as st
-from modules.skill_extractor import extract_skills
+from modules.proficiency import estimate_proficiency
+import plotly.express as px
 import pandas as pd
 from modules.resume_parser import parse_resume
 
@@ -32,11 +33,18 @@ if uploaded:
         st.text_area("Extracted text", text, height=400)
         
 
-        skills = extract_skills(text)
+        skills = estimate_proficiency(text)
         st.session_state["resume_skills"] = skills
 
         st.subheader(f"Skills found: {len(skills)}")
         if skills:
-            st.dataframe(pd.DataFrame(skills), use_container_width=True)
+            df_skills = pd.DataFrame(skills)
+            st.dataframe(df_skills, width="stretch")
+
+            fig = px.bar(df_skills, x="level", y="skill", color="category",
+                         orientation="h", range_x=[0, 5],
+                         title="Estimated proficiency (0-5)")
+            fig.update_layout(yaxis={"categoryorder": "total ascending"})
+            st.plotly_chart(fig, use_container_width=True)
         else:
-            st.info("No known skills detected. Try adding more skills to datasets/skills.csv.")
+            st.info("No known skills detected. Try adding more skills to data/skills.csv.")

@@ -57,7 +57,7 @@ class SkillMatcher:
     def similarity(self, a: str, b: str) -> float:
         if a == b:
             return 1.0
-        lexical = 0.6 * float(self.cosine[self.index[a], self.index[b]])
+        lexical = 0.7 * float(self.cosine[self.index[a], self.index[b]])
         return max(lexical, self.relations.get(frozenset((a, b)), 0.0))
 
 
