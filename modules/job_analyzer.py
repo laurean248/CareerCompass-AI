@@ -11,6 +11,23 @@ REQUIRED_HINTS = re.compile(
 )
 
 
+STRONG_JD = re.compile(r"strong|expert|advanced|proficien|extensive|deep|hands-on", re.IGNORECASE)
+WEAK_JD = re.compile(r"basic|familiar|exposure|knowledge of|understanding", re.IGNORECASE)
+YEARS_JD = re.compile(r"(\d+)\+?\s*(?:years?|yrs?)", re.IGNORECASE)
+
+
+def required_level(line: str, importance: str) -> int:
+    level = 3 if importance == "Required" else 2
+    if STRONG_JD.search(line):
+        level += 1
+    if WEAK_JD.search(line):
+        level -= 1
+    m = YEARS_JD.search(line)
+    if m:
+        level = max(level, min(5, 2 + int(m.group(1)) // 2))
+    return max(1, min(5, level))
+
+
 def analyze_job(text: str) -> list[dict]:
     """Return the skills in a job description, each tagged required/preferred."""
     df = load_skills()
@@ -43,8 +60,16 @@ def analyze_job(text: str) -> list[dict]:
         if s["skill"] not in required_names
     ]
 
+    def line_for(skill_regex_name, lines):
+        for ln in lines:
+            if skill_regex_name.lower() in ln.lower():
+                return ln
+        return ""
+
     for s in required:
         s["importance"] = "Required"
+        s["needed_level"] = required_level(line_for(s["skill"], required_lines), "Required")
     for s in preferred:
         s["importance"] = "Preferred"
+        s["needed_level"] = required_level(line_for(s["skill"], preferred_lines), "Preferred")
     return required + preferred

@@ -1,26 +1,22 @@
 def detect_gaps(match_results: list[dict]) -> list[dict]:
-    """Keep only Missing/Partial skills and rank them by priority."""
     gaps = []
     for r in match_results:
-        if r["status"] == "Matched":
-            continue
+        needed = r["needed_level"]
+        have = r["your_level"]
+        shortfall = needed - have
+        if shortfall <= 0:
+            continue  # you already meet or exceed the requirement
 
-        importance_weight = 1.0 if r["importance"] == "Required" else 0.5
-        gap_size = 1.0 - r["similarity"]          # bigger gap = more to learn
-        priority = round(importance_weight * gap_size * 100)
-
-        if priority >= 60:
-            level = "High"
-        elif priority >= 30:
-            level = "Medium"
-        else:
-            level = "Low"
+        weight = 1.0 if r["importance"] == "Required" else 0.5
+        priority = round(weight * (shortfall / 5) * 100)
+        level = "High" if priority >= 40 else "Medium" if priority >= 20 else "Low"
 
         gaps.append({
             "skill": r["job_skill"],
             "importance": r["importance"],
-            "status": r["status"],
-            "current_closest": r["closest_resume_skill"] or "-",
+            "needed_level": needed,
+            "your_level": have,
+            "shortfall": round(shortfall, 1),
             "priority_score": priority,
             "priority": level,
         })

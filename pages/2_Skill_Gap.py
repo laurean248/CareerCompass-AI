@@ -30,10 +30,9 @@ if job_skills:
         st.subheader("Skill match results")
         st.dataframe(pd.DataFrame(results), width="stretch")
 
-        total = len(results)
-        score = sum(1.0 if r["status"] == "Matched" else 0.5 if r["status"] == "Partial" else 0
-                    for r in results)
-        st.metric("Overall match", f"{round(100 * score / total)}%")
+        total_needed = sum(r["needed_level"] for r in results)
+        total_have = sum(min(r["your_level"], r["needed_level"]) for r in results)
+        st.metric("Overall match", f"{round(100 * total_have / total_needed)}%")
     
         gaps = detect_gaps(results)
         st.session_state["skill_gaps"] = gaps

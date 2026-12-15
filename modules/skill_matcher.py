@@ -64,25 +64,31 @@ class SkillMatcher:
 def match_skills(resume_skills, job_skills, strong=0.85, partial=0.5):
     """For each job skill, find the closest resume skill and label the match."""
     matcher = SkillMatcher()
-    have = [s["skill"] for s in resume_skills]
+    have = {s["skill"]: s.get("level", 1) for s in resume_skills}
     results = []
     for js in job_skills:
         need = js["skill"]
-        best, best_score = None, 0.0
-        for h in have:
+        best, best_score, best_eff = None, 0.0, 0.0
+        for h, lvl in have.items():
             score = matcher.similarity(need, h)
-            if score > best_score:
-                best, best_score = h, score
+            eff = lvl * score
+            if eff > best_eff:
+                best, best_score, best_eff = h, score, eff
+
         if best_score >= strong:
             status = "Matched"
         elif best_score >= partial:
             status = "Partial"
         else:
             status = "Missing"
+
+        needed = js.get("needed_level", 3)
         results.append({
             "job_skill": need,
             "importance": js.get("importance", ""),
+            "needed_level": needed,
             "closest_resume_skill": best if status != "Missing" else "",
+            "your_level": round(best_eff, 1) if status != "Missing" else 0,
             "similarity": round(best_score, 2),
             "status": status,
         })
