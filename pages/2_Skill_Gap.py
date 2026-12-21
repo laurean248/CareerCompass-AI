@@ -3,6 +3,7 @@ import streamlit as st
 import plotly.express as px
 from modules.gap_detector import detect_gaps
 from modules.job_analyzer import analyze_job
+from modules.learning_order import order_gaps
 
 st.set_page_config(page_title="Skill Gap", page_icon="🎯", layout="wide")
 st.title("🎯 Skill Gap Analysis")
@@ -16,6 +17,7 @@ if st.button("Analyze job"):
     else:
         st.session_state["job_title"] = job_title
         st.session_state["job_skills"] = analyze_job(jd_text)
+        st.session_state.pop("roadmap", None)  # clear old roadmap for a new job
 
 job_skills = st.session_state.get("job_skills")
 
@@ -26,24 +28,25 @@ if job_skills:
     resume_skills = st.session_state.get("resume_skills")
     if resume_skills:
         from modules.skill_matcher import match_skills
+
+        # 1. Match results
         results = match_skills(resume_skills, job_skills)
         st.subheader("Skill match results")
         st.dataframe(pd.DataFrame(results), width="stretch")
 
         total_needed = sum(r["needed_level"] for r in results)
         total_have = sum(min(r["your_level"], r["needed_level"]) for r in results)
-        st.metric("Overall match", f"{round(100 * total_have / total_needed)}%")
-    
+        overall = round(100 * total_have / total_needed) if total_needed else 0
+        st.metric("Overall match", f"{overall}%")
+
+        # 2. Gaps
         gaps = detect_gaps(results)
         st.session_state["skill_gaps"] = gaps
 
         st.subheader("Your skill gaps (highest priority first)")
         if gaps:
             st.dataframe(pd.DataFrame(gaps), width="stretch")
-        else:
-            st.success("No gaps found. Your resume covers this role.")
 
-        if gaps:
             fig = px.bar(
                 pd.DataFrame(gaps),
                 x="priority_score", y="skill", color="priority",
@@ -52,7 +55,47 @@ if job_skills:
                 title="Skill gaps by priority",
             )
             fig.update_layout(yaxis={"categoryorder": "total ascending"})
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
+
+            # 3. Learning order
+            plan = order_gaps(gaps, resume_skills)
+            st.session_state["learning_plan"] = plan
+
+            st.subheader("Suggested learning order")
+            st.dataframe(
+                pd.DataFrame(plan)[["step", "skill", "importance", "priority", "note"]],
+                width="stretch",
+            )
+
+            # 4. Roadmap (LLM)
+            st.divider()
+            hours = st.slider("Study hours per week", 3, 30, 8)
+            if st.button("Generate roadmap"):
+                from modules.roadmap_generator import generate_roadmap
+                with st.spinner("Writing your roadmap..."):
+                    try:
+                        st.session_state["roadmap"] = generate_roadmap(
+                            st.session_state.get("job_title", ""), plan, hours
+                        )
+                    except Exception as e:
+                        st.error(f"Could not generate roadmap: {e}")
+
+            roadmap = st.session_state.get("roadmap")
+            if roadmap:
+                st.subheader("Your learning roadmap")
+                st.write(roadmap.get("summary", ""))
+                for ph in roadmap.get("phases", []):
+                    with st.expander(
+                        f"{ph.get('title', 'Phase')} ({ph.get('weeks', '')})", expanded=True
+                    ):
+                        st.markdown("**Skills:** " + ", ".join(ph.get("skills", [])))
+                        for g in ph.get("goals", []):
+                            st.markdown(f"- {g}")
+                        st.markdown(f"**Project:** {ph.get('practice_project', '')}")
+                        st.markdown(f"**Milestone:** {ph.get('milestone', '')}")
+                st.info(roadmap.get("final_tip", ""))
+        else:
+            st.success("No gaps found. Your resume covers this role.")
     else:
         st.info("Upload your resume on the Resume Analysis page to see the comparison.")
 elif job_skills is not None:
