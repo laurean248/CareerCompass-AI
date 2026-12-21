@@ -1,0 +1,28 @@
+skill,title,type,url
+Python,Official Python Tutorial,Docs,https://docs.python.org/3/tutorial/
+Python,Kaggle Learn: Python,Course,https://www.kaggle.com/learn/python
+Pandas,Kaggle Learn: Pandas,Course,https://www.kaggle.com/learn/pandas
+Pandas,Pandas Getting Started,Docs,https://pandas.pydata.org/docs/getting_started/index.html
+NumPy,NumPy Absolute Beginners Guide,Docs,https://numpy.org/doc/stable/user/absolute_beginners.html
+SQL,Kaggle Learn: Intro to SQL,Course,https://www.kaggle.com/learn/intro-to-sql
+SQL,W3Schools SQL Tutorial,Tutorial,https://www.w3schools.com/sql/
+MySQL,MySQL Tutorial,Docs,https://dev.mysql.com/doc/refman/8.4/en/tutorial.html
+Machine Learning,Kaggle Learn: Intro to Machine Learning,Course,https://www.kaggle.com/learn/intro-to-machine-learning
+Machine Learning,Scikit-learn User Guide,Docs,https://scikit-learn.org/stable/user_guide.html
+Scikit-learn,Scikit-learn Getting Started,Docs,https://scikit-learn.org/stable/getting_started.html
+Deep Learning,Kaggle Learn: Intro to Deep Learning,Course,https://www.kaggle.com/learn/intro-to-deep-learning
+Data Visualization,Kaggle Learn: Data Visualization,Course,https://www.kaggle.com/learn/data-visualization
+Plotly,Plotly Python Getting Started,Docs,https://plotly.com/python/getting-started/
+Streamlit,Streamlit Documentation,Docs,https://docs.streamlit.io/
+Git,Pro Git Book,Book,https://git-scm.com/book/en/v2
+Docker,Docker Get Started,Docs,https://docs.docker.com/get-started/
+HTML,MDN Learn Web Development,Docs,https://developer.mozilla.org/en-US/docs/Learn_web_development
+CSS,MDN Learn Web Development,Docs,https://developer.mozilla.org/en-US/docs/Learn_web_development
+JavaScript,MDN JavaScript Guide,Docs,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+React,React Learn,Docs,https://react.dev/learn
+Flask,Flask Quickstart,Docs,https://flask.palletsprojects.com/en/stable/quickstart/
+Django,Django Tutorial,Docs,https://docs.djangoproject.com/en/stable/intro/tutorial01/
+FastAPI,FastAPI Tutorial,Docs,https://fastapi.tiangolo.com/tutorial/
+Power BI,Microsoft Learn: Power BI,Course,https://learn.microsoft.com/en-us/training/powerplatform/power-bi/
+Statistics,Khan Academy Statistics and Probability,Course,https://www.khanacademy.org/math/statistics-probability
+Natural Language Processing,Hugging Face NLP Course,Course,https://huggingface.co/learn/nlp-course

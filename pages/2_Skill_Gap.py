@@ -4,6 +4,7 @@ import plotly.express as px
 from modules.gap_detector import detect_gaps
 from modules.job_analyzer import analyze_job
 from modules.learning_order import order_gaps
+from modules.resources import get_resources
 
 st.set_page_config(page_title="Skill Gap", page_icon="🎯", layout="wide")
 st.title("🎯 Skill Gap Analysis")
@@ -84,16 +85,46 @@ if job_skills:
             if roadmap:
                 st.subheader("Your learning roadmap")
                 st.write(roadmap.get("summary", ""))
+
                 for ph in roadmap.get("phases", []):
                     with st.expander(
                         f"{ph.get('title', 'Phase')} ({ph.get('weeks', '')})", expanded=True
                     ):
                         st.markdown("**Skills:** " + ", ".join(ph.get("skills", [])))
+
+                        st.markdown("**Goals**")
                         for g in ph.get("goals", []):
                             st.markdown(f"- {g}")
+
+                        st.markdown("**Assignments**")
+                        assignments = ph.get("assignments", [])
+                        if not assignments:
+                            st.caption("No assignments returned for this phase.")
+                        for a in assignments:
+                            st.markdown(
+                                f"- **{a.get('difficulty', '')}:** {a.get('task', '')} "
+                                f"→ *{a.get('deliverable', '')}*"
+                            )
+
+                        st.markdown("**Resources**")
+                        seen = set()
+                        for skill in ph.get("skills", []):
+                            for res in get_resources(skill):
+                                if res["url"] in seen:
+                                    continue
+                                seen.add(res["url"])
+                                st.markdown(
+                                    f"- [{res['title']}]({res['url']}) "
+                                    f"({res['type']}, for {skill})"
+                                )
+
                         st.markdown(f"**Project:** {ph.get('practice_project', '')}")
                         st.markdown(f"**Milestone:** {ph.get('milestone', '')}")
+
                 st.info(roadmap.get("final_tip", ""))
+
+                with st.expander("Debug: raw roadmap data"):
+                    st.json(roadmap)
         else:
             st.success("No gaps found. Your resume covers this role.")
     else:
