@@ -1,0 +1,57 @@
+skill,requires
+Pandas,Python
+NumPy,Python
+Matplotlib,Python
+Seaborn,Matplotlib
+Plotly,Python
+Scikit-learn,Python
+Scikit-learn,NumPy
+Scikit-learn,Pandas
+Scikit-learn,Machine Learning
+Machine Learning,Python
+Machine Learning,Statistics
+Deep Learning,Machine Learning
+TensorFlow,Deep Learning
+PyTorch,Deep Learning
+Keras,Deep Learning
+Neural Networks,Machine Learning
+Natural Language Processing,Machine Learning
+Natural Language Processing,Python
+Computer Vision,Deep Learning
+Large Language Models,Natural Language Processing
+Generative AI,Large Language Models
+Data Analysis,Statistics
+Data Visualization,Data Analysis
+Power BI,Data Visualization
+Tableau,Data Visualization
+MySQL,SQL
+PostgreSQL,SQL
+SQL Server,SQL
+Data Warehousing,SQL
+ETL,SQL
+ETL,Python
+Airflow,Python
+Apache Spark,Python
+Flask,Python
+Django,Python
+FastAPI,Python
+Streamlit,Python
+REST API,Python
+Docker,Linux
+Kubernetes,Docker
+CI/CD,Git
+GitHub Actions,Git
+Jenkins,CI/CD
+Terraform,Linux
+React,JavaScript
+Angular,TypeScript
+TypeScript,JavaScript
+Node.js,JavaScript
+Express.js,Node.js
+Vue.js,JavaScript
+jQuery,JavaScript
+Spring Boot,Java
+Hypothesis Testing,Statistics
+A/B Testing,Hypothesis Testing
+Regression,Statistics
+Time Series Analysis,Statistics
