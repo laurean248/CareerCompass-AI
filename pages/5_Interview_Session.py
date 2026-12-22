@@ -1,6 +1,9 @@
+import json
 import os
+import pandas as pd
 import streamlit as st
-from database import create_session, get_answers, save_answer
+from database import create_session, get_answers, save_answer, save_evaluation
+from modules.answer_evaluator import WEIGHTS, evaluate_answer
 from modules.speech_to_text import transcribe_audio
 from modules.state import ensure_loaded
 
@@ -33,11 +36,12 @@ def start_interview():
 
 
 def go(delta: int):
+    st.session_state.pop("stt_error", None)
+    st.session_state.pop("stt_ok", None)
     st.session_state["q_idx"] = max(0, st.session_state["q_idx"] + delta)
 
 
 def do_transcribe(path, q, sid, idx, text_key):
-    """Runs before the page reruns, so it may set the text box's value."""
     st.session_state.pop("stt_error", None)
     try:
         text = transcribe_audio(path)
@@ -57,6 +61,43 @@ def do_save_text(q, sid, idx, text_key):
         st.session_state["stt_error"] = "The answer box is empty."
 
 
+def do_evaluate(q, sid, idx, text_key):
+    st.session_state.pop("stt_error", None)
+    text = st.session_state.get(text_key, "").strip()
+    if not text:
+        st.session_state["stt_error"] = "Record or type an answer first."
+        return
+    try:
+        save_answer(sid, idx, q, transcript=text)
+        result = evaluate_answer(q, text)
+        save_evaluation(sid, idx, result["overall"], result)
+        st.session_state["stt_ok"] = "Answer scored."
+    except Exception as e:
+        st.session_state["stt_error"] = f"Could not score the answer: {e}"
+
+
+def show_result(fb: dict):
+    st.markdown(f"### Score: {fb['overall']} / 10")
+    cols = st.columns(len(WEIGHTS))
+    for col, k in zip(cols, WEIGHTS):
+        col.metric(k.capitalize(), f"{fb['criteria'][k]['score']} / 5")
+    for k in WEIGHTS:
+        reason = fb["criteria"][k].get("reason")
+        if reason:
+            st.markdown(f"- **{k.capitalize()}:** {reason}")
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Covered**")
+        for p in fb.get("covered", []) or ["Nothing from the key points"]:
+            st.markdown(f"- ✅ {p}")
+    with right:
+        st.markdown("**Missed**")
+        for p in fb.get("missed", []) or ["Nothing missed"]:
+            st.markdown(f"- ❌ {p}")
+    if fb.get("summary"):
+        st.info(fb["summary"])
+
+
 if "session_id" not in st.session_state:
     st.write("When you are ready, start the interview. Answer out loud, "
              "as you would in a real one.")
@@ -72,11 +113,25 @@ c1.progress(min(idx, len(questions)) / len(questions),
             text=f"{len(answers)} of {len(questions)} answered")
 c2.button("Restart", on_click=start_interview)
 
-# ---- finished ----
+# ---- finished: summary of all scores ----
 if idx >= len(questions):
+    rows, scores = [], []
+    for i, q in enumerate(questions):
+        a = answers.get(i) or {}
+        sc = a.get("score")
+        if sc is not None:
+            scores.append(sc)
+        rows.append({
+            "#": i + 1, "skill": q["skill"], "difficulty": q["difficulty"],
+            "question": q["question"],
+            "score": "-" if sc is None else round(sc, 1),
+        })
     st.success(f"Interview complete: {len(answers)} of {len(questions)} questions answered.")
-    done = sum(1 for a in answers.values() if a.get("transcript"))
-    st.write(f"{done} answers have text. Days 19-20 add scoring and feedback.")
+    if scores:
+        st.metric("Average score", f"{round(sum(scores) / len(scores), 1)} / 10")
+    else:
+        st.caption("No answers scored yet. Go back and click **Score my answer**.")
+    st.dataframe(pd.DataFrame(rows), width="stretch")
     st.button("← Back to the last question", on_click=go, args=(-1,))
     st.stop()
 
@@ -105,16 +160,16 @@ elif os.path.exists(audio_path):
 
 has_audio = os.path.exists(audio_path)
 
-# ---- transcript box ----
 text_key = f"text_{sid}_{idx}"
 if text_key not in st.session_state:
     st.session_state[text_key] = (answers.get(idx) or {}).get("transcript") or ""
 
-b1, b2, _ = st.columns([1, 1, 3])
+b1, b2, b3, _ = st.columns([1, 1, 1, 2])
 b1.button("Transcribe recording", on_click=do_transcribe,
-          args=(audio_path, q, sid, idx, text_key), disabled=not has_audio,
-          type="primary")
+          args=(audio_path, q, sid, idx, text_key), disabled=not has_audio)
 b2.button("Save answer text", on_click=do_save_text, args=(q, sid, idx, text_key))
+b3.button("Score my answer", on_click=do_evaluate,
+          args=(q, sid, idx, text_key), type="primary")
 
 if st.session_state.get("stt_error"):
     st.error(st.session_state["stt_error"])
@@ -124,15 +179,15 @@ if st.session_state.get("stt_ok"):
 st.text_area("Your answer (transcript, or type it if you have no microphone)",
              key=text_key, height=180)
 
+# ---- saved evaluation for this question ----
+raw = (answers.get(idx) or {}).get("feedback_json")
+if raw:
+    try:
+        show_result(json.loads(raw))
+    except Exception:
+        st.warning("Saved feedback could not be read. Score the answer again.")
+
 n1, n2, _ = st.columns([1, 1, 4])
-
-
-def go_and_clear(delta):
-    st.session_state.pop("stt_error", None)
-    st.session_state.pop("stt_ok", None)
-    go(delta)
-
-
-n1.button("← Previous", on_click=go_and_clear, args=(-1,), disabled=(idx == 0))
+n1.button("← Previous", on_click=go, args=(-1,), disabled=(idx == 0))
 n2.button("Next →" if idx < len(questions) - 1 else "Finish",
-          on_click=go_and_clear, args=(1,))
+          on_click=go, args=(1,))

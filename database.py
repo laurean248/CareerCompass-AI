@@ -194,6 +194,15 @@ def save_answer(session_id, q_index, q: dict, audio_path=None, transcript=None):
 def get_answers(session_id) -> dict:
     with get_engine().connect() as conn:
         rows = conn.execute(
-            text("SELECT q_index, audio_path, transcript FROM interview_answers "
-                 "WHERE session_id=:s"), {"s": session_id}).mappings().all()
+            text("SELECT q_index, audio_path, transcript, score, feedback_json "
+                 "FROM interview_answers WHERE session_id=:s"),
+            {"s": session_id}).mappings().all()
     return {r["q_index"]: dict(r) for r in rows}
+
+
+def save_evaluation(session_id, q_index, score, feedback: dict):
+    with get_engine().begin() as conn:
+        conn.execute(
+            text("UPDATE interview_answers SET score=:sc, feedback_json=:fb "
+                 "WHERE session_id=:s AND q_index=:i"),
+            {"sc": score, "fb": json.dumps(feedback), "s": session_id, "i": q_index})
