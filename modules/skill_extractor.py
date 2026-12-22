@@ -16,9 +16,11 @@ def _build_patterns(df: pd.DataFrame):
         names = [row["skill"]]
         if row["aliases"]:
             names += [a.strip() for a in row["aliases"].split("|") if a.strip()]
+
         # longest first so "scikit learn" wins over shorter matches
         names.sort(key=len, reverse=True)
         alternatives = "|".join(re.escape(n) for n in names)
+        
         # (?<!\w) and (?!\w) work better than \b for names like "C++" or "React.js"
         regex = re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)", re.IGNORECASE)
         patterns.append((row["skill"], row["category"], regex))

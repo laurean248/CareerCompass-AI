@@ -4,7 +4,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from pypdf import PdfReader
 
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W = "{http://schemas.openxml formats.org/wordprocessingml/2006/main}"
 
 
 def extract_pdf_text(data: bytes) -> str:
