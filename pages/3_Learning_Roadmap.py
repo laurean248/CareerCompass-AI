@@ -1,8 +1,12 @@
 import streamlit as st
+from database import save_roadmap
 from modules.resources import get_resources
+from modules.state import ensure_loaded
 
 st.set_page_config(page_title="Learning Roadmap", page_icon="🗺️", layout="wide")
 st.title("🗺️ Learning Roadmap")
+
+ensure_loaded()
 
 plan = st.session_state.get("learning_plan")
 role = st.session_state.get("job_title", "")
@@ -27,10 +31,12 @@ if st.button("Generate roadmap"):
     from modules.roadmap_generator import generate_roadmap
     with st.spinner("Writing your roadmap..."):
         try:
-            st.session_state["roadmap"] = generate_roadmap(role, plan, hours)
+            rm = generate_roadmap(role, plan, hours)
+            st.session_state["roadmap"] = rm
+            save_roadmap(st.session_state.get("job_id"),
+                         st.session_state.get("resume_id"), hours, rm)
         except Exception as e:
             st.error(f"Could not generate roadmap: {e}")
-
 
 def roadmap_to_markdown(rm: dict, role_name: str) -> str:
     lines = [f"# Learning Roadmap: {role_name or 'Career plan'}", "", rm.get("summary", ""), ""]
