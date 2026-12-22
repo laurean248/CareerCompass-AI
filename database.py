@@ -156,3 +156,44 @@ def get_latest_roadmap(job_id):
             text("SELECT roadmap_json FROM roadmaps WHERE job_id=:j ORDER BY id DESC LIMIT 1"),
             {"j": job_id}).first()
     return json.loads(row[0]) if row else None
+
+# ---------- interviews ----------
+def create_session(job_id, resume_id) -> int:
+    with get_engine().begin() as conn:
+        uid = _user_id(conn)
+        return conn.execute(
+            text("INSERT INTO interview_sessions (user_id, job_id, resume_id) "
+                 "VALUES (:u, :j, :r)"),
+            {"u": uid, "j": job_id, "r": resume_id}).lastrowid
+
+
+def save_answer(session_id, q_index, q: dict, audio_path=None, transcript=None):
+    data = {
+        "s": session_id, "i": q_index, "skill": q.get("skill"),
+        "d": q.get("difficulty"), "t": q.get("type"), "q": q.get("question"),
+        "k": q.get("key_points", ""), "a": audio_path, "tr": transcript or None,
+    }
+    with get_engine().begin() as conn:
+        row = conn.execute(
+            text("SELECT id FROM interview_answers WHERE session_id=:s AND q_index=:i"),
+            data).first()
+        if row:
+            data["id"] = row[0]
+            conn.execute(
+                text("UPDATE interview_answers SET "
+                     "audio_path=COALESCE(:a, audio_path), "
+                     "transcript=COALESCE(:tr, transcript) WHERE id=:id"), data)
+        else:
+            conn.execute(
+                text("INSERT INTO interview_answers "
+                     "(session_id, q_index, skill, difficulty, q_type, question, "
+                     "key_points, audio_path, transcript) "
+                     "VALUES (:s, :i, :skill, :d, :t, :q, :k, :a, :tr)"), data)
+
+
+def get_answers(session_id) -> dict:
+    with get_engine().connect() as conn:
+        rows = conn.execute(
+            text("SELECT q_index, audio_path, transcript FROM interview_answers "
+                 "WHERE session_id=:s"), {"s": session_id}).mappings().all()
+    return {r["q_index"]: dict(r) for r in rows}
