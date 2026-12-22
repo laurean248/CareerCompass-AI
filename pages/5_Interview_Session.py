@@ -2,7 +2,10 @@ import json
 import os
 import pandas as pd
 import streamlit as st
-from database import create_session, get_answers, save_answer, save_evaluation
+from database import (
+    create_session, get_answers, save_answer, save_evaluation,
+)
+from modules.answer_coach import get_coaching
 from modules.answer_evaluator import WEIGHTS, evaluate_answer
 from modules.speech_to_text import transcribe_audio
 from modules.state import ensure_loaded
@@ -76,6 +79,38 @@ def do_evaluate(q, sid, idx, text_key):
         st.session_state["stt_error"] = f"Could not score the answer: {e}"
 
 
+def do_coach(q, sid, idx, text_key):
+    st.session_state.pop("stt_error", None)
+    row = get_answers(sid).get(idx) or {}
+    if not row.get("feedback_json"):
+        st.session_state["stt_error"] = "Score your answer first."
+        return
+    try:
+        fb = json.loads(row["feedback_json"])
+        text = st.session_state.get(text_key, "").strip()
+        fb["coaching"] = get_coaching(q, text, fb)
+        save_evaluation(sid, idx, fb["overall"], fb)
+        st.session_state["stt_ok"] = "Coaching ready."
+    except Exception as e:
+        st.session_state["stt_error"] = f"Could not get coaching: {e}"
+
+
+def do_followup(fu: dict, sid, idx, fu_text_key, result_key):
+    st.session_state.pop("stt_error", None)
+    text = st.session_state.get(fu_text_key, "").strip()
+    if not text:
+        st.session_state["stt_error"] = "Type your follow-up answer first."
+        return
+    try:
+        fq = {
+            "question": fu["question"], "skill": "Follow-up", "type": "Technical",
+            "difficulty": "Medium", "points": fu.get("key_points", []),
+        }
+        st.session_state[result_key] = evaluate_answer(fq, text)
+    except Exception as e:
+        st.session_state["stt_error"] = f"Could not score the follow-up: {e}"
+
+
 def show_result(fb: dict):
     st.markdown(f"### Score: {fb['overall']} / 10")
     cols = st.columns(len(WEIGHTS))
@@ -96,6 +131,33 @@ def show_result(fb: dict):
             st.markdown(f"- ❌ {p}")
     if fb.get("summary"):
         st.info(fb["summary"])
+
+
+def show_coaching(co: dict, sid, idx):
+    st.markdown("#### 🧑‍🏫 Coaching")
+    st.markdown("**A strong answer might sound like this:**")
+    st.success(co.get("model_answer", ""))
+    st.markdown("**Tips for you**")
+    for t in co.get("tips", []):
+        st.markdown(f"- 💡 {t}")
+
+    fu = co.get("follow_up") or {}
+    if fu.get("question"):
+        st.markdown("**Follow-up question**")
+        st.markdown(f"> {fu['question']}")
+        fu_text_key = f"fu_text_{sid}_{idx}"
+        result_key = f"fu_result_{sid}_{idx}"
+        st.text_area("Your follow-up answer (type it)", key=fu_text_key, height=120)
+        st.button("Score follow-up answer", on_click=do_followup,
+                  args=(fu, sid, idx, fu_text_key, result_key),
+                  key=f"fu_btn_{sid}_{idx}")
+        res = st.session_state.get(result_key)
+        if res:
+            st.markdown(f"**Follow-up score: {res['overall']} / 10**")
+            if res.get("summary"):
+                st.caption(res["summary"])
+            for p in res.get("missed", []):
+                st.markdown(f"- ❌ Missed: {p}")
 
 
 if "session_id" not in st.session_state:
@@ -179,11 +241,17 @@ if st.session_state.get("stt_ok"):
 st.text_area("Your answer (transcript, or type it if you have no microphone)",
              key=text_key, height=180)
 
-# ---- saved evaluation for this question ----
+# ---- saved evaluation and coaching for this question ----
 raw = (answers.get(idx) or {}).get("feedback_json")
 if raw:
     try:
-        show_result(json.loads(raw))
+        fb = json.loads(raw)
+        show_result(fb)
+        if fb.get("coaching"):
+            show_coaching(fb["coaching"], sid, idx)
+        else:
+            st.button("Get coaching and a follow-up question", on_click=do_coach,
+                      args=(q, sid, idx, text_key), key=f"coach_{sid}_{idx}")
     except Exception:
         st.warning("Saved feedback could not be read. Score the answer again.")
 
